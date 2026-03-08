@@ -15,12 +15,12 @@ For example, a `Song` and a `MediaItem` have an inheritance relationship because
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. A `Car` and an `Engine` have a composition relationship because a car has an engine
+2. A `Dog` and an `Animal` have an inheritance relationship because a dog is a type of animal
+3. A `Classroom` and a `Student` have a composition relationship because a classroom has students
+4. A `Rectangle` and a `Shape` have an inheritance relationship because a rectangle is a type of shape
+5. A `Computer` and a `CPU` have a composition relationship because a computer contains a CPU
+6. A `Manager` and an `Employee` have an inheritance relationship because a manager is a type of employee
 
 ---
 
@@ -32,7 +32,7 @@ In your own words, explain what polymorphism means and why it is useful. Use the
 
 ### Response 2
 
-Your response...
+Polymorphism allows the same method name to behave differently depending on the class that uses it. This supports code reuse while letting each class define behavior that fits its specific role. In this structure, MediaItem serves as the parent class for Song, Podcast, and AudioBook. The subclasses inherit the play() method from MediaItem, but each one overrides it to customize how the method works. For example, the AudioBook implementation of play() includes its author and narrator properties, while the Song implementation includes the artist.
 
 ---
 
@@ -46,6 +46,27 @@ b) Give an example of when you would want to use a static property or method ins
 
 ### Response 3
 
-a) Your response...
+a) An instance property is a value that is tied to a specific object created from a class. Each instance can have its own version of that property. In contrast, a static property belongs to the class itself rather than to any individual instance.
 
-b) Your response...
+
+b) 
+
+class User {
+  static totalUsers = 0; 
+  constructor(name) {
+    this.name = name; 
+    User.totalUsers++; 
+  }
+
+  static getTotalUsers() { 
+    return User.totalUsers;
+  }
+}
+
+const user1 = new User("Karizma");
+const user2 = new User("Jordan");
+
+console.log(User.getTotalUsers()); // 2
+
+we should use a static property and method because totalUsers tracks the total number of users created. This information applies to the entire User class, not to any single user instance, so it makes sense to store it as a static property and access it with a static method.
+
