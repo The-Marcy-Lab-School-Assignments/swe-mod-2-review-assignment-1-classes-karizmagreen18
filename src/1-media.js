@@ -9,7 +9,7 @@ class MediaItem {
     return `Playing: ${this.title}`;
   }
   getFormattedDuration() {
-    let min = Math.trunc(this.duration / 60);
+    let mins = Math.trunc(this.duration / 60);
     let secs = this.duration % 60
     if (secs >= 10) {
         return `${mins}:${secs}`;
@@ -19,7 +19,7 @@ return `${mins}:0${secs}`;
 }
 
 class Song extends MediaItem {
-  constructor(artist) {
+  constructor(title, duration, artist) {
     super(title, duration);
     this.artist = artist;
   }
@@ -29,8 +29,8 @@ class Song extends MediaItem {
 }
 
 class Podcast extends MediaItem {
-  constructor(host, episodeNumber) {
-    super(this.title, duration);
+  constructor(title, duration, host, episodeNumber) {
+    super(title, duration);
     this.host = host;
     this.episodeNumber = episodeNumber;
   }
@@ -40,7 +40,7 @@ class Podcast extends MediaItem {
 }
 
 class Audiobook extends MediaItem {
-  constructor(author, narrator) {
+  constructor(title, duration, author, narrator) {
     super(title, duration);
     this.author = author;
     this.narrator = narrator;
